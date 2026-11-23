@@ -1,24 +1,27 @@
 import { useState } from 'react'
 import './App.css'
-import {MainPage} from './Pages/MainPage'
-import {Product} from './Pages/Product'
+import Home from './Pages/Home';
+import {BrowserRouter,Routes,Route} from 'react-router-dom' 
+import {Mark} from './Pages/Mark'
+import {LoginPage} from './Pages/LoginPage'
 import {Profile} from './Pages/Profile'
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import FullPageError from './Pages/FullPageError'
-import { ErrorBoundary } from "react-error-boundary";
+import { UserProvider } from "./Context/UserContext";
 
 function App() {
   return(
     <>
-      <ErrorBoundary fallback={<FullPageError />}>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/Product" element={<Product />} />
-        <Route path="/Profile" element={<Profile />} />
-      </Routes>
+    <UserProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LoginPage/>}></Route>
+          <Route path="/Home" element={<Home/>}></Route>
+          <Route path="/Mark" element={<Mark/>}></Route>
+          <Route path="/Profile/:markid" element={<Profile/>}></Route>
+        </Routes>
     </BrowserRouter>
-    </ErrorBoundary>
+    </UserProvider>
+    
+       
     </>
   
   )

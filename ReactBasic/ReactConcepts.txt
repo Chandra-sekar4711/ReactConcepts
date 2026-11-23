@@ -62,13 +62,27 @@ STAGE 2 - MULTI-COMPONENT APPS (How real codebases are structured)
 ========================================================================
 1. Component composition & folder structure (components/, pages/, hooks/)
 2. React Router: BrowserRouter, Routes, Route, Link, useNavigate,Navigate(cpmponent)
+       -- link used in particular page that goes to app.js to match the path and rendered the Element Component
 3. URL parameters: useParams (dynamic routes like /user/:id)
+       --it usefull in navigation value to new page on navigation 
 4. Prop drilling (pass data through 3+ component levels manually)
 
 5. useContext + createContext + Provider (fixes prop drilling)
-    - CreateContext
-    - ContextProvider
-    - usecontext(contextdata)
+    - CreateContext - usercontext[area to store userdata]
+    - ContextProvider - implemeent in app.jsx -> usercontext.provider [get the data form the usercontext]
+    - usecontext(usercontext) -  use data in child 
+
+      useState({}) creates and stores the shared data inside UserProvider.
+
+      <userContext.Provider value={{ userdata, setuserdata }}> shares the data and update function with its child components.
+
+      useContext(userContext) in LoginPage reads the value shared by the nearest matching Provider.
+
+      setuserdata({...}) in LoginPage updates the shared data stored in UserProvider.
+
+      useContext(userContext) in another component reads the updated data from that same Provider.
+
+      
 6.useRef
 7.useReducer
 8.custom hooks

@@ -3,6 +3,43 @@
 m1();  //--->calls in normal function
 //m2();  //---->call error -->no hoisting
 
+// Keyword	  Hoisting behavior	                      Access before declaration
+// var	      Hoisted and initialized with undefined	  Returns undefined
+// let	      Hoisted but not initialized	            ReferenceError
+// const	    Hoisted but not initialized	            ReferenceError
+
+
+console.log(a); // undefined
+var a = 10;
+
+console.log(b); // ReferenceError
+let b = 20;
+
+console.log(c); // ReferenceError
+const c = 30;
+
+// Function declaration – fully hoisted
+// greet(); // Hello
+
+// function greet() {
+//     console.log("Hello");
+// }
+
+
+// Function expression – follows variable hoisting
+// greet(); // TypeError
+
+// var greet = function () {
+//     console.log("Hello");
+// };
+
+
+// Arrow function – follows variable hoisting
+// greet(); // ReferenceError
+
+// const greet = () => {
+//     console.log("Hello");
+// };
 
 //create an function
 function m1()
@@ -290,7 +327,7 @@ function getuserid(id)
 
       setTimeout(()=>{
        try{
-        let user = [{id:1,name:"chandrasekar",Age:27},{id:2,name:"RajaSekar",Age:25},{id:3,name:"Balaji",Age:22}]
+       let user = [{id:1,name:"chandrasekar",Age:27},{id:2,name:"RajaSekar",Age:25},{id:3,name:"Balaji",Age:22}]
        let userdetail = user.find(x=>x.id == id)
        Resolve(userdetail.name);
        }
@@ -377,7 +414,7 @@ console.log("END");
 async function stepA() {
   console.log("A-start");
 
-  setTimeout(100000);    //it doent not delay anything and it doesnt return promise  but overall StepA is async so it return promise definitely
+  setTimeout(100000);    //it doent not delay anything and it doesnt return promise but overall StepA is async so it return promise definitely
   console.log("A-end");
   return "RESULT_A";
 }

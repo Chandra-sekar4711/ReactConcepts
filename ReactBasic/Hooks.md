@@ -312,6 +312,89 @@ Used in: `MainPage.jsx`
 
 ---
 
+# useEffect – Object and Array Dependencies
+
+### 1. How does useEffect compare dependencies?
+
+- React uses `Object.is()` to compare previous and current dependency values.
+- For primitive values (number, string, boolean), it compares values.
+- For objects and arrays, it compares references (memory addresses), not their contents.
+
+### 2. Object or Array inside useState
+
+```jsx
+const [user, setUser] = useState({
+    name: "John"
+});
+
+useEffect(() => {
+    console.log("User changed");
+}, [user]);
+```
+
+- React preserves the state value between renders.
+- If an unrelated state changes, the `user` reference remains the same.
+- `Object.is(previousUser, currentUser)` returns `true`.
+- useEffect does not execute again.
+
+When we update the object:
+
+```jsx
+setUser({ ...user, name: "Rahul" });
+```
+
+- A new object is created.
+- The reference changes.
+- `Object.is()` returns `false`.
+- useEffect executes again.
+
+### 3. Object or Array declared directly inside a component
+
+```jsx
+function App() {
+    const [count, setCount] = useState(0);
+
+    const user = { name: "John" };
+
+    useEffect(() => {
+        console.log("User changed");
+    }, [user]);
+
+    return <button onClick={() => setCount(count + 1)}>Increment</button>;
+}
+```
+
+- Every component re-render creates a new object.
+- Even though the object properties are the same, its reference changes.
+- `Object.is(previousUser, currentUser)` returns `false`.
+- useEffect executes again.
+
+### 4. Quick Comparison
+
+| Scenario | Object reference | useEffect |
+|---|---|---|
+| Object inside useState, unrelated re-render | Same | Does not execute again |
+| Object inside useState, new object assigned | Different | Executes |
+| Object declared inside component | Different on every render | Executes again |
+| Primitive dependency unchanged | Same value | Does not execute again |
+
+### 5. Important Takeaways
+
+- `useEffect` always compares dependencies using `Object.is()`.
+- Objects and arrays are compared by reference, not by their contents.
+- `useState` preserves state between renders.
+- Normal objects and arrays declared inside a component are recreated on every render.
+- Use `useMemo()` when you need to preserve a calculated object or array reference between renders.
+- Always create new objects and arrays when updating React state; avoid directly mutating state.
+
+**Remember:**
+
+`useState` → Preserves state between renders.
+
+`useEffect` → Executes when dependency values change.
+
+`useMemo` → Caches calculated values between renders.
+
 ## 21. Default Export vs Named Export
 
 - **Default export**: Used when a file exports one main thing. Imported without braces.

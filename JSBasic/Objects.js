@@ -21,7 +21,12 @@ const user = {
   city: "Chennai"
 };
 
+//Adding element to the object
 
+user["job"] = "Developer";
+user.hobby = "Reading";
+
+d
 var val = Object.values(user);
 console.log( val);
 
