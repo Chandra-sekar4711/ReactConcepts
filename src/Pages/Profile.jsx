@@ -4,10 +4,13 @@
     import {useState,useEffect} from 'react'
     import {useContext} from 'react'
     import {userContext} from '../Context/UserContext'
+    import { useSelector } from 'react-redux'
 
     export const Profile = () =>{
        
         const {userdata} = useContext(userContext)
+        const user = useSelector((state) => state.User);
+        console.log(`===>${user}`)
 
         const [studentdata,setstudentdata] = useState({});
         const {markid} = useParams();
@@ -32,7 +35,8 @@
         return(
             <div>
                 <h1>Logged In User</h1>
-                <h3>{userdata.UserName}</h3>
+                <h3>UserName : {userdata.UserName}</h3>
+                 <h3>Password : {user.Password}</h3>
             <table>
                     <thead>
                         <tr>

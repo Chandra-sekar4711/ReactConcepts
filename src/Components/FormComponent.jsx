@@ -1,17 +1,71 @@
 import React from 'react'
-import { useState,useEffect } from 'react'
+import { useState,useEffect,useRef } from 'react'
 import { TableComponent } from './TableComponent'
+import {useReducer} from 'react'
 import axios from 'axios'
 
 const FormComponent = () =>{
 
-    const [formData, setFormData] = useState({Studentid: "", Name:"",Age:"",Department:"",Gender:"",IsActive:false})
+    // const [formData, setFormData] = useState({Studentid: "", Name:"",Age:"",Department:"",Gender:"",IsActive:false})
+    // const [isEditMode, setIsEditMode] = useState(false);
+
+   const reducer = (state, action) =>{
+  switch (action.type) {
+    case "UPDATE":
+      return {...state,formData: {...state.formData, [action.name]: action.value }};
+
+    case "EDIT":
+      return {
+        formData: {
+          Studentid: action.student.Studentid,
+          Name: action.student.Name,
+          Age: action.student.Age,
+          Department: action.student.Department,
+          Gender: action.student.Gender,
+          IsActive:
+            action.student.IsActive === true ||
+            action.student.IsActive === "true"
+        },
+        isEditMode: true
+      };
+
+    case "RESET":
+      return {
+        formData: {
+          Studentid: "",
+          Name: "",
+          Age: "",
+          Department: "",
+          Gender: "",
+          IsActive: false
+        },
+        isEditMode: false
+      };
+
+    default:
+      return state;
+  }
+}
+
+
+    const [state,dispatch] =  useReducer(reducer,{formData:{Studentid: "", Name:"",Age:"",Department:"",Gender:"",IsActive:false},isEditMode:false})
     const [students, setStudents] = useState([])
-    const [isEditMode, setIsEditMode] = useState(false);
+     const { formData, isEditMode } = state;
+
+
+    const nameref = useRef();
+    console.log(nameref);
 
     const handleOnchange = (e) =>{
         const{ name, value,type, checked } = e.target;
-        setFormData((prev)=>({...prev,[name]:type === "checkbox" ? checked :value}));
+
+        dispatch({
+            name,
+            value:type === "checkbox"?checked:value,
+            type:"UPDATE",
+
+        })
+        // setFormData((prev)=>({...prev,[name]:type === "checkbox" ? checked :value}));
 
     }
 
@@ -30,23 +84,29 @@ const FormComponent = () =>{
         }
           
           
-            setIsEditMode(false);
-            if(response.status == 200)setFormData({Studentid: "", Name:"",Age:"",Department:"",Gender:"",IsActive:false})
+            if(response.status == 200)
+            dispatch({ type: "RESET" });
            
        
     }
 
     const handleEdit = (student) => {
-    setFormData({
-        Studentid:student.Studentid,
-        Name: student.Name,
-        Age: student.Age,
-        Department: student.Department,
-        Gender: student.Gender,
-        IsActive: student.IsActive === true || student.IsActive === "true"
-    });
-        setIsEditMode(true);
 
+         dispatch({
+            type:"EDIT",
+            student
+
+        })
+    // setFormData({
+    //     Studentid:student.Studentid,
+    //     Name: student.Name,
+    //     Age: student.Age,
+    //     Department: student.Department,
+    //     Gender: student.Gender,
+    //     IsActive: student.IsActive === true || student.IsActive === "true"
+    // });
+        // setIsEditMode(true);
+        // nameref.current.focus();
     };
 
 
@@ -100,7 +160,7 @@ const FormComponent = () =>{
         <form onSubmit={submithandler}>
          <div>
            <h3>Name</h3>
-           <input type="text" value={formData.Name} name="Name" placeholder="EnterName" onChange={(e)=>handleOnchange(e)}></input>
+           <input ref={nameref} type="text" value={formData.Name} name="Name" placeholder="EnterName" onChange={(e)=>handleOnchange(e)}></input>
          </div>
          <div>
            <h3>Age</h3>
@@ -143,3 +203,8 @@ const FormComponent = () =>{
 }
 
 export default FormComponent
+
+
+
+
+

@@ -3,23 +3,30 @@
     import { useNavigate } from 'react-router-dom';
     import {useContext} from 'react'
     import { userContext } from '../Context/UserContext';
+    import {AddUser} from '../Redux/Slices/UserSlice'
+    import {useDispatch} from 'react-redux'
 
     export const LoginPage = () => {
         const { userdata, setuserdata } = useContext(userContext);
         
         const [Logindata, setLogindata] = useState({UserName:"",Password:""});
         const navigate = useNavigate();
+        const dispatch = useDispatch();
+
+
         const onchangehandler = (e) => {
         const {name,value} = e.target;
         setLogindata(()=>({...Logindata,[name]:value}));
         setuserdata(()=>({...userdata,[name]:value}));
-            
+        
         };
 
         const onsubmithandler = (e) => {
             e.preventDefault();
-            if(Logindata.UserName === "Admin" && Logindata.Password === "Admin")
+            if(Logindata.UserName !== null)
                     {
+                                dispatch( AddUser(Logindata));
+
                         navigate("/Home");
                     }
                 }

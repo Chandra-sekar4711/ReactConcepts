@@ -82,16 +82,52 @@ STAGE 2 - MULTI-COMPONENT APPS (How real codebases are structured)
 
       useContext(userContext) in another component reads the updated data from that same Provider.
 
-      
+
 6.useRef
+ 1) Mutable var without causeing rerender
+ 2)Take a ref of the element so that we can directly modify DM without using Document.getElementByID
+      ========>>>Button click triggers setCount().
+                React re-renders with the updated state.
+                During rendering, ref.current still contains the previous value.
+                useEffect executes after the render and updates ref.current to the latest state value.
+                Updating the ref does not trigger another render.
+                Therefore, the UI continues displaying the previous rendered value, but the actual ref.current already contains the new value.
+
 7.useReducer
+
+      Yes, you can do all your state management using useState. You don't need useReducer to make React applications.
+
+      The reason useReducer exists is that when your state becomes complex,
+       it can be easier to manage all the state updates in one place instead of writing multiple setState calls throughout your component.
+
 8.custom hooks
 9.useMemo
 10.Memo
-10.useCallback
-11.useLayouteffect
-12.useImperativeHandle
-13. Custom Hooks (extracting reusable logic, e.g. useFetch())
+11.useCallback
+12.useLayouteffect (UseEffcet)
+
+            1. Complete execution flow
+            1. User interaction
+                   User clicks a button or types in an input.
+            2. State update is requested
+                     setCount(count + 1)
+                     React schedules an update.
+            3. Render phase
+            React calls your component function again, calculates the new JSX, and determines what needs to change.
+           
+            4. Commit phase
+            React applies necessary changes to the actual DOM.
+            
+            5. useLayoutEffect
+            Runs after DOM changes, before the browser paints.
+
+             6. Browser paint
+            The browser displays the updated pixels on the screen.
+            
+             7. useEffect
+            Usually runs after the browser paints. React may run it earlier in some situations.
+13.useImperativeHandle
+14. Custom Hooks (extracting reusable logic, e.g. useFetch())
 
 
 WHY THIS ORDER: Router comes first because real apps have multiple
